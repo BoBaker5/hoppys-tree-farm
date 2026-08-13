@@ -131,8 +131,11 @@ h2.sec-title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:18px;letter-spacin
 /* ---------- our trees ---------- */
 #trees{background:#eef4ef}
 .tree-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-.tcard{background:var(--snow-card);border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow);border-top:4px solid var(--evergreen)}
+.tcard{background:var(--snow-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border-top:4px solid var(--evergreen)}
 .tcard:nth-child(even){border-top-color:var(--red)}
+.tcard img{width:100%;height:210px;object-fit:cover;transition:transform .6s ease}
+.tcard:hover img{transform:scale(1.05)}
+.tcard-body{padding:26px 32px 30px}
 .tcard h3{font-size:1.35rem;margin-bottom:4px}
 .tcard .years{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ice);margin-bottom:14px}
 .tcard p{color:var(--ink-soft);font-size:.97rem}
@@ -140,9 +143,21 @@ h2.sec-title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:18px;letter-spacin
 
 /* ---------- our story ---------- */
 #farm{background:var(--snow)}
-.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px 56px;align-items:start}
+.story-text{grid-column:1;grid-row:1}
+.story-more{grid-column:1;grid-row:2;justify-self:start}
+.story-photos{grid-column:2;grid-row:1/span 2}
 .story-text p{margin-bottom:1.3em;color:#3c4c43;font-size:1.02rem}
 .story-text p:first-of-type::first-letter{font-family:var(--font-head);font-size:3.2em;float:left;line-height:.85;padding:4px 10px 0 0;color:var(--red)}
+/* collapsed state (added by JS so no-JS visitors still get the full story) */
+.story-text.clamped{position:relative;max-height:16.5em;overflow:hidden}
+/* while collapsed, trim the photo stack so the columns stay balanced */
+.story-grid.story-collapsed .story-photos figure:nth-of-type(n+3){display:none}
+.story-text.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5.5em;background:linear-gradient(to bottom,rgba(247,250,247,0),var(--snow) 82%);pointer-events:none}
+.story-more{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:1rem;color:var(--red)}
+.story-more:hover{color:var(--red-dark);text-decoration:underline}
+.story-more svg{transition:transform .25s ease}
+.story-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .story-photos{position:sticky;top:100px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .story-photos figure{margin:0}
 .story-photos img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:auto}
@@ -240,7 +255,8 @@ footer a:hover{color:#fff;text-decoration:underline}
   .card-grid{grid-template-columns:1fr 1fr}
   .tree-grid{grid-template-columns:1fr}
   .story-grid,.know-grid,.visit-grid,.contact-grid{grid-template-columns:1fr}
-  .story-photos{position:static;margin-top:8px}
+  .story-text,.story-more,.story-photos{grid-column:1;grid-row:auto}
+  .story-photos{position:static;margin-top:20px}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -362,25 +378,37 @@ footer a:hover{color:#fff;text-decoration:underline}
     <h2 class="sec-title">Find your perfect fir or spruce.</h2>
     <div class="tree-grid">
       <article class="tcard reveal reveal-left">
-        <h3>Fraser Fir</h3>
-        <span class="years">Grown with care for 7–10 years</span>
-        <p>The Cadillac of Christmas trees. Loved for its rich green needles with a silvery shimmer and soft, full branches that are a dream to decorate, even with your heaviest ornaments. Fills your home with a gentle, classic Christmas fragrance and keeps its needles beautifully all season long.</p>
+        <img src="images/tree-fraser.jpg" alt="Close-up of Fraser fir branches with glossy dark green needles and silvery undersides" loading="lazy" width="560" height="373">
+        <div class="tcard-body">
+          <h3>Fraser Fir</h3>
+          <span class="years">Grown with care for 7–10 years</span>
+          <p>The Cadillac of Christmas trees. Loved for its rich green needles with a silvery shimmer and soft, full branches that are a dream to decorate, even with your heaviest ornaments. Fills your home with a gentle, classic Christmas fragrance and keeps its needles beautifully all season long.</p>
+        </div>
       </article>
       <article class="tcard reveal reveal-right">
-        <h3>Balsam Fir</h3>
-        <span class="years">9–10 years of careful growing</span>
-        <p>A timeless favorite. Shines with dark green needles and a silvery underside that sparkles in the light. Its soft, flat needles and graceful branches are perfect for lighter ornaments, filling your home with that classic Christmas fragrance everyone loves. Excellent needle retention.</p>
+        <img src="images/tree-balsam.jpg" alt="Balsam fir branch with soft, flat dark green needles and silvery undersides" loading="lazy" width="560" height="374">
+        <div class="tcard-body">
+          <h3>Balsam Fir</h3>
+          <span class="years">9–10 years of careful growing</span>
+          <p>A timeless favorite. Shines with dark green needles and a silvery underside that sparkles in the light. Its soft, flat needles and graceful branches are perfect for lighter ornaments, filling your home with that classic Christmas fragrance everyone loves. Excellent needle retention.</p>
+        </div>
       </article>
       <article class="tcard reveal reveal-left">
-        <h3>Concolor Fir</h3>
-        <span class="years">Grown with care for 4–8 years</span>
-        <p>A fresh citrus twist. With sturdy branches and an elegant, natural shape, the Concolor is both beautiful and dependable, perfect for showcasing your favorite ornaments. Its soft needles release a delightful citrus-like fragrance, and it stays lovely all through Christmas.</p>
+        <img src="images/tree-concolor.jpg" alt="Concolor fir branch with long, soft blue-green needles" loading="lazy" width="560" height="373">
+        <div class="tcard-body">
+          <h3>Concolor Fir</h3>
+          <span class="years">Grown with care for 4–8 years</span>
+          <p>A fresh citrus twist. With sturdy branches and an elegant, natural shape, the Concolor is both beautiful and dependable, perfect for showcasing your favorite ornaments. Its soft needles release a delightful citrus-like fragrance, and it stays lovely all through Christmas.</p>
+        </div>
       </article>
       <article class="tcard reveal reveal-right">
-        <h3>Spruce (White &amp; Blue)</h3>
-        <span class="years">Grown 4–8 years to 7–8 ft</span>
-        <p>A show-stopping display. A striking choice, with short needles ranging from deep green to a beautiful silver-blue. Sturdy branches hold heavier ornaments with ease. A healthy spruce can last up to six weeks when properly cared for.</p>
-        <p class="tcard-note">(Note: needles are a bit prickly and have a strong scent if crushed.)</p>
+        <img src="images/tree-spruce.jpg" alt="Blue spruce branches with short, stiff silver-blue needles" loading="lazy" width="560" height="374">
+        <div class="tcard-body">
+          <h3>Spruce (White &amp; Blue)</h3>
+          <span class="years">Grown 4–8 years to 7–8 ft</span>
+          <p>A show-stopping display. A striking choice, with short needles ranging from deep green to a beautiful silver-blue. Sturdy branches hold heavier ornaments with ease. A healthy spruce can last up to six weeks when properly cared for.</p>
+          <p class="tcard-note">(Note: needles are a bit prickly and have a strong scent if crushed.)</p>
+        </div>
       </article>
     </div>
   </div>
@@ -511,7 +539,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <aside class="dir-card reveal reveal-right">
         <span class="pin" aria-hidden="true">❄</span>
         <h3>Ready when you are.</h3>
-        <p>Point the sleigh (or the minivan) toward<br><span class="addr">108 Ryder Rd, North Stonington, CT 06359</span></p>
+        <p>Point the sleigh (or the minivan) our way and we'll have the saws ready.</p>
         <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=108+Ryder+Rd,+North+Stonington,+CT+06359" target="_blank" rel="noopener">Get directions</a>
       </aside>
     </div>
@@ -543,10 +571,6 @@ footer a:hover{color:#fff;text-decoration:underline}
       <aside class="contact-side reveal">
         <h3>Or find us the old-fashioned way</h3>
         <dl>
-          <div>
-            <dt>Address</dt>
-            <dd>108 Ryder Rd<br>North Stonington, CT 06359</dd>
-          </div>
           <div>
             <dt>Season hours</dt>
             <dd>Opening November 27, 2026<br>Weekends 9–4 through Christmas<br>Open in all weather</dd>
@@ -597,7 +621,7 @@ footer a:hover{color:#fff;text-decoration:underline}
         </ul>
       </div>
     </div>
-    <p class="foot-bottom">© 2026 Hoppy's Christmas Tree Farm · 108 Ryder Rd, North Stonington, CT 06359 · In loving memory of Bob 'Hoppy' Hauptmann.</p>
+    <p class="foot-bottom">© 2026 Hoppy's Christmas Tree Farm · North Stonington, Connecticut · In loving memory of Bob 'Hoppy' Hauptmann.</p>
   </div>
 </footer>
 
@@ -619,6 +643,30 @@ footer a:hover{color:#fff;text-decoration:underline}
       toggle.setAttribute("aria-expanded", "false");
     }
   });
+
+  /* ---------- collapse the story behind a "See more" toggle ---------- */
+  var storyText = document.querySelector(".story-text");
+  if (storyText) {
+    storyText.id = "story-text";
+    storyText.classList.add("clamped");
+    var storyGrid = storyText.closest(".story-grid");
+    if (storyGrid) storyGrid.classList.add("story-collapsed");
+    var moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "story-more";
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.setAttribute("aria-controls", "story-text");
+    var chevron = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    moreBtn.innerHTML = "See more" + chevron;
+    storyText.insertAdjacentElement("afterend", moreBtn);
+    moreBtn.addEventListener("click", function(){
+      var collapsed = storyText.classList.toggle("clamped");
+      if (storyGrid) storyGrid.classList.toggle("story-collapsed", collapsed);
+      moreBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      moreBtn.innerHTML = (collapsed ? "See more" : "See less") + chevron;
+      if (collapsed) storyText.scrollIntoView({ block: "start" });
+    });
+  }
 
   /* ---------- countdown to opening day (appended to the hours line) ---------- */
   var opening = new Date(2026, 10, 27); // November 27, 2026
