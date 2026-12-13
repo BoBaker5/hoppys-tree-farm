@@ -27,7 +27,7 @@ Everything lives in `index.html`:
   updates everywhere.
 - **Opening date / hours** — appear in four places: the red info strip under the
   hero, the "Plan your visit" section, the contact sidebar, and the footer.
-  Search for `November 27` and `9–4` to find them all.
+  Search for `November 27` and `9am to 4pm` to find them all.
 - **Images** — drop a new optimized JPEG into `images/` and update the matching
   `<img src="images/…">` (or the hero's `background` in the CSS). Keep images
   at ~1600px wide max and JPEG quality ~80 so the page stays fast.
