@@ -114,6 +114,14 @@ h2.sec-title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:18px;letter-spacin
 .info-strip li{display:flex;align-items:center;gap:14px}
 .info-strip li+li::before{content:"❄";font-size:.85em;opacity:.75}
 
+/* ---------- season notice ---------- */
+.notice{background:var(--snow-card);border-bottom:1px solid var(--line);padding:22px 24px}
+.notice-inner{max-width:1140px;margin:0 auto;display:flex;gap:14px;align-items:flex-start}
+.notice .notice-ico{flex:0 0 auto;color:var(--red);margin-top:1px}
+.notice-label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.notice p{color:var(--ink);font-size:1rem;line-height:1.65;max-width:72ch}
+.notice p strong{font-weight:700}
+
 /* ---------- what we grow ---------- */
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .pcard{background:var(--snow-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
@@ -338,6 +346,21 @@ footer a:hover{color:#fff;text-decoration:underline}
   </ul>
 </div>
 
+<!-- =============== SEASON NOTICE =============== -->
+<!-- To remove this notice at the end of the season, delete this whole block
+     (from the comment above down to the closing </div> below). -->
+<div class="notice" role="note" aria-label="Season update">
+  <div class="notice-inner">
+    <span class="notice-ico" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    </span>
+    <div>
+      <span class="notice-label">Season update</span>
+      <p><strong>We will be closed the weekend of December 19–20.</strong> Our remaining trees have sold out, so we are wrapping up the season a weekend early. Thank you to everyone who came out to the farm this year. We look forward to welcoming you back next November.</p>
+    </div>
+  </div>
+</div>
+
 <!-- =============== OUR STORY =============== -->
 <section id="farm">
   <div class="container">
@@ -525,7 +548,7 @@ footer a:hover{color:#fff;text-decoration:underline}
           </span>
           <div>
             <h3>When</h3>
-            <p>Opening November 27, 2026, then weekends 9–4 through Christmas. Open in all weather.</p>
+            <p>Opening November 27, 2026, then weekends 9–4 through Christmas. Open in all weather. <strong>Please note:</strong> we are closed the weekend of December 19–20, as our trees have sold out for the season.</p>
           </div>
         </div>
         <div class="visit-item reveal">
@@ -575,7 +598,7 @@ footer a:hover{color:#fff;text-decoration:underline}
         <dl>
           <div>
             <dt>Season hours</dt>
-            <dd>Opening November 27, 2026<br>Weekends 9–4 through Christmas<br>Open in all weather</dd>
+            <dd>Opening November 27, 2026<br>Weekends 9–4 through Christmas<br>Open in all weather<br>Closed December 19–20 (trees sold out)</dd>
           </div>
           <div>
             <dt>Email</dt>
@@ -611,7 +634,7 @@ footer a:hover{color:#fff;text-decoration:underline}
         <ul>
           <li><a href="#visit">Plan your visit</a></li>
           <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=108+Ryder+Rd,+North+Stonington,+CT+06359" target="_blank" rel="noopener">Directions</a></li>
-          <li>Weekends 9–4<br>from Nov 27, 2026</li>
+          <li>Weekends 9–4<br>from Nov 27, 2026<br>Closed Dec 19–20</li>
         </ul>
       </div>
       <div>
